@@ -1,7 +1,7 @@
 'use client';
 
 import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -16,12 +16,16 @@ function ThemeToggle() {
   }
 
   return (
-    <button
-      onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-      className="rounded-md border bg-white px-3 py-1.5 text-sm text-black dark:bg-zinc-900 dark:text-white"
+    <select
+      name="ToggleBtn"
+      id="toggleBtn"
+      value={resolvedTheme}
+      onChange={(event: React.ChangeEvent<HTMLSelectElement>) => setTheme(event.target.value)}
     >
-      {resolvedTheme === 'dark' ? 'Light Mode' : 'Dark Mode'}
-    </button>
+      <option value="dark">Dark</option>
+      <option value="light">Light</option>
+      <option value="system">Use System</option>
+    </select>
   );
 }
 

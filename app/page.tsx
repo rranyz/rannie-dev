@@ -7,7 +7,7 @@ export default function Home() {
     //     Lorem display
     //   </main>
     // </div>
-    <div className="flex flex-1 flex-col font-sans dark:bg-primary dark:text-charcoal-50">
+    <div className="flex flex-1 flex-col font-sans">
       <header className="flex w-full justify-between px-10 py-5">
         <span className="inline-block">RR</span>
         <nav>
