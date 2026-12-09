@@ -3,6 +3,7 @@ import { Roboto, Roboto_Mono, Poppins } from 'next/font/google';
 import './globals.css';
 import './globals.scss';
 import ThemeProvider from '@/components/theme-comp/theme-provider';
+import MainHeader from '@/components/MainHeader/main-header';
 
 const poppinsSans = Poppins({
   variable: '--font-poppins-sans',
@@ -32,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       className={`${poppinsSans.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col font-sans">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           storageKey="app-theme"
           disableTransitionOnChange
         >
+          <MainHeader />
           {children}
         </ThemeProvider>
       </body>

@@ -17,6 +17,10 @@ OS changes while preference is system → website updates automatically.
   --primary-foreground: #fafafa; /* Light text/icon on top of it */
   --primary-hover: #383838;
   --secondary: #708fa6;
+
+  --muted: #f0f0f0;
+  --muted-foreground: #737373;
+
   --border: rgb(0 0 0 / 0.08);
   --surface-hover: rgb(0 0 0 / 0.04);
   --accent: #85ced1; /* Light gray hover background */
@@ -58,28 +62,45 @@ OS changes while preference is system → website updates automatically.
 .dark {
   color-scheme: dark;
 
-  --background: #222;
+  --background: #171717;
   --foreground: #fafafa;
+
   --primary: #fafafa;
   --primary-foreground: #222222;
-  --primary-hover: #cccccc;
-  --secondary: #3c4f60;
-  --border: rgb(255 255 255 / 0.145);
-  --surface-hover: #1a1a1a;
+  --primary-hover: #e0e0e0;
+
+  --secondary: #708fa6;
+
+  --muted: #262626;
+  --muted-foreground: #a3a3a3;
+
+  --border: #383838;
+  --surface-hover: rgb(255 255 255 / 0.06);
+
+  --accent: #85ced1;
+  --accent-foreground: #081a1b;
 }
 
 /* Global styles */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
+
   --color-secondary: var(--secondary);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
   --color-border: var(--border);
   --color-surface-hover: var(--surface-hover);
+
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+
   --font-sans: var(--font-poppins-sans);
   --font-mono: var(--font-poppins-sans);
 
@@ -113,15 +134,12 @@ OS changes while preference is system → website updates automatically.
   }
 } */
 
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
 @layer base {
   body {
     @apply bg-background text-foreground;
-    font-family: Arial, Helvetica, sans-serif;
   }
 }
-
-/* body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-} */
